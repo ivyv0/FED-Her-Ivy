@@ -1,0 +1,44 @@
+:root {
+  /* kleuren */
+  --zwart: #000000;
+  --wit: #ffffff;
+  --gebroken-wit: #fafafa;
+  --grijs: #6b6b6b;
+  --lichtgrijs: #d9d9d9;
+  --lijn: #cfcfcf;
+  --nieuws-grijs: #d6d6d6;
+
+  /* rollen */
+  --achtergrond: var(--gebroken-wit);
+  --tekst: var(--zwart);
+  --tekst-zacht: var(--grijs);
+  --donker: var(--zwart);
+  --op-donker: var(--wit);
+  --focus: #1a5cff;
+
+  /* fonts */
+  --font-display: "Melkweg", "Major Mono Display", monospace;
+  --font-tekst: "Calibre", "Inter", system-ui, sans-serif;
+
+  /* lettergroottes */
+  --fs-klein: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+  --fs-display: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+  --fs-display-xl: clamp(3.5rem, 2rem + 9vw, 9rem);
+
+  /* ruimtes */
+  --ruimte-xs: 0.5rem;
+  --ruimte-s: 1rem;
+  --ruimte-m: 1.5rem;
+  --ruimte-l: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --ruimte-xl: clamp(3rem, 2rem + 4vw, 6rem);
+
+  --zijkant: clamp(1rem, 0.5rem + 3vw, 3rem);
+  --max-breedte: 85rem;
+  --lijn-dun: 0.0625rem solid var(--lijn);
+  --lijn-dik: 0.0625rem solid var(--tekst);
+  --header-hoogte: 3.75rem;
+}

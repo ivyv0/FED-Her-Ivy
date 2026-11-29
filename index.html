@@ -3,233 +3,290 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Melkweg</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Melkweg Amsterdam</title>
+  <meta name="description" content="Concerten, clubnachten, film en expo in de Melkweg Amsterdam.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Major+Mono+Display&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
-  <header>
-    <h1><a href="index.html"><img src="images/logo-groot.svg" alt="Melkweg"></a></h1>
-    <p>
-      Former milk factory, now cultural venue<br>
-      <a href="#">Concerts</a>
-      <a href="#">Club</a>
-      <a href="#">Film</a>
-      <a href="#">Expo</a> &amp;
-      <a href="#">Young Creatives</a>
-    </p>
-    <nav>
-      <a href="#programma">Agenda</a>
-      <a href="#">Bezoekersinfo</a>
-      <a href="#">Steun ons</a>
-      <button aria-label="Menu">☰</button>
+  <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+
+  <!-- header -->
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Melkweg, naar de homepagina">melkweg</a>
+
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#">Agenda</a></li>
+        <li><a href="#">Bezoekersinfo</a></li>
+        <li><a href="#">Steun ons</a></li>
+      </ul>
     </nav>
+
+    <button class="icon-button" type="button" aria-label="Zoeken">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><line x1="14.5" y1="14.5" x2="20" y2="20"/></svg>
+    </button>
+
+    <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
   </header>
 
-  <!-- Uitklapmenu: wordt geopend met de knop (script.js) -->
-  <aside hidden>
-    <a href="index.html">Home</a>
-    <a href="#programma">Agenda</a>
-    <a href="#">Bezoekersinfo</a>
-    <a href="#">Steun ons</a>
-    <small>
-      <a href="#">Nieuws</a>
-      <a href="#">Vacatures</a>
-      <a href="#">Over ons</a>
-    </small>
-    <small>
-      <a href="#">Instagram</a>
-      <a href="#">TikTok</a>
-      <a href="#">Facebook</a>
-      <a href="#">Spotify</a>
-      <a href="#">YouTube</a>
-      <a href="#">SoundCloud</a>
-    </small>
-    <small>
-      <a href="#">NL</a>
-      <a href="#">EN</a>
-    </small>
-  </aside>
+  <!-- menu -->
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <nav aria-label="Uitgebreid menu">
+      <button class="icon-button menu-close" type="button" aria-label="Sluit menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
 
-  <main>
+      <ul class="menu-main">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="#">Agenda</a></li>
+        <li><a href="#">Bezoekersinfo</a></li>
+        <li><a href="#">Steun ons</a></li>
+      </ul>
 
-    <!-- Hero: verspringende kaarten -->
-    <section id="hero">
-      <article>
-        <a href="#">
-          <figure><img src="images/alexandra-kay.svg" alt="Alexandra Kay"></figure>
-          <time>zo 04 apr</time>
-          <h3>Alexandra Kay</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/tinie-tempah.svg" alt="Tinie Tempah"></figure>
-          <time>di 24 nov</time>
-          <h3>Tinie Tempah</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/kaboom-anime.svg" alt="Kaboom Anime"></figure>
-          <time>Kaboom Anime</time>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/biga-ranx.svg" alt="Biga*Ranx"></figure>
-          <time>za 23 jan</time>
-          <h3>Biga*Ranx</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/new-model-army.svg" alt="New Model Army"></figure>
-          <time>zo 20 dec</time>
-          <h3>New Model Army</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/club.svg" alt="Club"></figure>
-          <time>Club</time>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/film.svg" alt="Film"></figure>
-          <time>Film</time>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/q-marsden.svg" alt="Q Marsden"></figure>
-          <time>wo 02 dec</time>
-          <h3>Q Marsden</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/lois-lane.svg" alt="Loïs Lane"></figure>
-          <time>za 09 jan</time>
-          <h3>Loïs Lane</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/blondshell.svg" alt="Blondshell"></figure>
-          <time>zo 06 dec</time>
-          <h3>Blondshell</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/henge.svg" alt="Henge"></figure>
-          <time>wo 03 feb</time>
-          <h3>Henge</h3>
-        </a>
-      </article>
-      <article>
-        <a href="#">
-          <figure><img src="images/pop.svg" alt="Pop"></figure>
-          <time>Pop</time>
-        </a>
-      </article>
+      <ul class="menu-sub">
+        <li><a href="#">Nieuws</a></li>
+        <li><a href="#">Vacatures</a></li>
+        <li><a href="#">Over ons</a></li>
+      </ul>
 
-      <a href="#programma">↓ Just announced &amp; Next up</a>
+      <ul class="menu-socials">
+        <li><a href="https://www.instagram.com/melkwegamsterdam/">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@melkwegamsterdam">TikTok</a></li>
+        <li><a href="https://www.facebook.com/melkweg">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@melkwegamsterdam">YouTube</a></li>
+      </ul>
+
+      <ul class="menu-lang">
+        <li><a href="#" lang="nl" aria-current="true">NL</a></li>
+        <li><a href="#" lang="en">EN</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <main id="inhoud">
+
+    <!-- hero -->
+    <section class="hero" aria-labelledby="hero-titel">
+      <h1 class="visually-hidden" id="hero-titel">Uitgelicht in de Melkweg</h1>
+
+      <ul class="hero-grid">
+        <li>
+          <article class="card card--genre">
+            <a href="#">
+              <img src="images/home/indie.jpg" alt="Band op een paars verlicht podium voor publiek" width="320" height="319">
+              <h2 class="card-title">indie</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/kadavar.jpg" alt="De vier bandleden van Kadavar in een steegje" width="320" height="180">
+              <time datetime="2026-12-09">wo 09 dec</time>
+              <h2 class="card-title">Kadavar</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/afterhours.jpg" alt="De bandleden van Afterhours in een studio" width="321" height="180">
+              <time datetime="2027-01-12">di 12 jan</time>
+              <h2 class="card-title">Afterhours</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/dagny.jpg" alt="Zwart-witfoto van zangeres Dagny" width="320" height="179">
+              <time datetime="2027-01-29">vr 29 jan</time>
+              <h2 class="card-title">Dagny</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card card--genre">
+            <a href="#">
+              <img src="images/home/club-annie.jpg" alt="Rood logo van Club Annie" width="321" height="320">
+              <h2 class="card-title">club annie</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/anna-tsuchiya.jpg" alt="Zwart-wit portret van Anna Tsuchiya" width="320" height="179">
+              <time datetime="2027-03-29">ma 29 mrt</time>
+              <h2 class="card-title">Anna Tsuchiya</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/robert-finley.jpg" alt="Robert Finley zingt met hoed en zonnebril" width="320" height="180">
+              <time datetime="2027-03-04">do 04 mrt</time>
+              <h2 class="card-title">Robert Finley</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card card--genre">
+            <a href="hiphop.html">
+              <img src="images/gedeeld/hiphop-intro.png" alt="Rapper met rode muts zingt in een microfoon" width="610" height="610">
+              <h2 class="card-title">hiphop</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/nusantara-beat.jpg" alt="De bandleden van Nusantara Beat tegen een witte muur" width="321" height="180">
+              <time datetime="2026-12-21">ma 21 dec</time>
+              <h2 class="card-title">Nusantara Beat</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card card--genre">
+            <a href="#">
+              <img src="images/home/heavy.jpg" alt="Vuurzuilen op het podium bij een metalconcert" width="320" height="320">
+              <h2 class="card-title">heavy</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <a href="#">
+              <img src="images/home/raquel-rodriguez.jpg" alt="Portret van Raquel Rodriguez" width="321" height="180">
+              <time datetime="2026-12-02">wo 02 dec</time>
+              <h2 class="card-title">Raquel Rodriguez</h2>
+            </a>
+          </article>
+        </li>
+        <li>
+          <article class="card card--genre">
+            <a href="#">
+              <img src="images/home/electronic.jpg" alt="Twee dj's achter een tafel met blauw licht" width="320" height="320">
+              <h2 class="card-title">electronic</h2>
+            </a>
+          </article>
+        </li>
+      </ul>
+
+      <a class="button button--light hero-jump" href="#programma">
+        <span aria-hidden="true">↓</span> Just announced &amp; Next up
+      </a>
     </section>
 
-    <!-- Programma met rechts de highlights -->
-    <section id="programma">
-      <h2>Programma</h2>
-      <p><a href="#">Just announced</a><a href="#">Next up</a></p>
+    <!-- programma -->
+    <section class="programma" id="programma" aria-labelledby="programma-titel">
+      <h2 class="display-title" id="programma-titel">programma</h2>
 
-      <ol>
-        <li>
-          <a href="#">Dylan</a>
-          <time>ma 12 apr</time>
-          <small>Concert</small>
-        </li>
-        <li>
-          <a href="#">Funkshun Nightmarket</a>
-          <time>vr 18 dec</time>
-          <small>Club</small>
-        </li>
-        <li>
-          <a href="#">Robert Finley</a>
-          <time>do 04 mrt</time>
-          <small>Concert</small>
-        </li>
-        <li>
-          <a href="#">Rolf Sanchez</a>
-          <time>do 29 apr</time>
-          <small>Concert</small>
-        </li>
-        <li>
-          <a href="#">Only Fire</a>
-          <time>za 19 dec</time>
-          <small>Club</small>
-        </li>
-        <li>
-          <a href="#">No Barrier</a>
-          <time>vr 30 apr</time>
-          <small>Club</small>
-        </li>
-        <li>
-          <a href="#">Op Je Mannie</a>
-          <time>vr 11 dec</time>
-          <small>Club</small>
-        </li>
-      </ol>
-
-      <section id="highlights">
-        <h2>Highlights</h2>
-        <article>
-          <a href="#">
-            <figure><img src="images/highlight-1.svg" alt="Highlight"></figure>
-            <time>datum</time>
-            <h3>Emei</h3>
-          </a>
-        </article>
-        <article>
-          <a href="#">
-            <figure><img src="images/no-need-to-pretend.svg" alt="No Need To Pretend"></figure>
-            <time>zo 11 okt — wo 30 dec</time>
-            <h3>No Need To Pretend</h3>
-          </a>
-        </article>
-        <article>
-          <a href="#programma">
-            <figure><img src="images/stages.svg" alt="Stages"></figure>
-            <h3>Stages</h3>
-            <p>Korte tekst over de zalen, met een link naar de agenda.</p>
-          </a>
-        </article>
-      </section>
-    </section>
-
-    <!-- Young Creatives -->
-    <section id="young">
-      <h2>Young Creatives</h2>
-      <figure><img src="images/young-creatives.svg" alt="Young Creatives"></figure>
-      <p>
-        Korte tekst over het programma voor jonge makers.
-        <a href="#"><u>Lees meer</u></a>
+      <!-- tabs -->
+      <p class="tab-list" role="tablist" aria-label="Programma">
+        <button class="tab" type="button" role="tab" id="tab-just" aria-selected="true" aria-controls="panel-just">Just announced</button>
+        <button class="tab" type="button" role="tab" id="tab-next" aria-selected="false" aria-controls="panel-next" tabindex="-1">Next up</button>
       </p>
+
+      <!-- just announced -->
+      <ul class="event-list" role="tabpanel" id="panel-just" aria-labelledby="tab-just" tabindex="0">
+        <li><a class="event-row" href="#"><h3>Homohop</h3><p>Club</p><time datetime="2027-01-09">za 09 jan</time></a></li>
+        <li><a class="event-row" href="#"><h3>The Baseballs</h3><p>Concert</p><time datetime="2028-03-26">zo 26 mrt</time></a></li>
+        <li><a class="event-row" href="#"><h3>Paul Smith (Maximo Park)</h3><p>Concert</p><time datetime="2027-05-16">zo 16 mei</time></a></li>
+        <li><a class="event-row" href="#"><h3>Tony Junior Presents</h3><p>Club</p><time datetime="2027-01-30">za 30 jan</time></a></li>
+        <li><a class="event-row" href="#"><h3>Boombox</h3><p>Concert</p><time datetime="2027-02-17">wo 17 feb</time></a></li>
+        <li><a class="event-row" href="#"><h3>Joker Out</h3><p>Concert</p><time datetime="2027-04-15">do 15 apr</time></a></li>
+        <li><a class="event-row" href="#"><h3>Stand Atlantic / Scene Queen</h3><p>Concert</p><time datetime="2027-03-03">wo 03 mrt</time></a></li>
+      </ul>
+
+      <!-- next up -->
+      <ul class="event-list" role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0" hidden>
+        <li><a class="event-row" href="#"><h3>No need to pretend</h3><p>Expositie</p><time datetime="2026-10-11">zo 11 okt – wo 30 dec<br>11:00</time></a></li>
+        <li><a class="event-row" href="#"><h3>Elmiene</h3><p>Concert</p><time datetime="2026-11-29T19:00">zo 29 nov<br>19:00</time></a></li>
+        <li><a class="event-row" href="#"><h3>Gang of Youths</h3><p>Concert</p><time datetime="2026-11-29T19:30">zo 29 nov<br>19:30</time></a></li>
+        <li><a class="event-row" href="#"><h3>DEF &amp; Brittneysgat</h3><p>Concert</p><time datetime="2026-11-29T19:30">zo 29 nov<br>19:30</time></a></li>
+        <li><a class="event-row" href="#"><h3>Cheeky Monday: Loco!</h3><p>Club</p><time datetime="2026-11-30T23:00">ma 30 nov<br>23:00</time></a></li>
+        <li><a class="event-row" href="#"><h3>The Chameleons</h3><p>Concert</p><time datetime="2026-12-01T18:30">di 01 dec<br>18:30</time></a></li>
+        <li><a class="event-row" href="#"><h3>Horsegiirl</h3><p>Concert · Club</p><time datetime="2026-12-01T19:00">di 01 dec<br>19:00</time></a></li>
+      </ul>
+
+      <!-- highlights -->
+      <aside class="highlights" aria-labelledby="highlights-titel">
+        <h3 class="label" id="highlights-titel">Highlights</h3>
+
+        <article class="highlight">
+          <a href="#">
+            <img src="images/home/joker-out.jpg" alt="De vijf bandleden van Joker Out kijken omhoog in de camera" width="390" height="219">
+            <time datetime="2027-04-15">do 15 apr</time>
+            <h4>Joker Out</h4>
+          </a>
+        </article>
+        <article class="highlight">
+          <a href="#">
+            <img src="images/home/no-need-to-pretend.jpg" alt="Poster van de expo No need to pretend: blauwe lijn op roze achtergrond" width="390" height="219">
+            <time datetime="2026-10-11">zo 11 okt – wo 30 dec</time>
+            <h4>No need to pretend</h4>
+          </a>
+        </article>
+        
+   <article class="highlight">
+  <a href="#">
+    <video src="images/home/stand-atlantic.mp4" poster="images/home/stand-atlantic.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <time datetime="2027-03-03">wo 03 mrt</time>
+    <h4>Stand Atlantic / Scene Queen</h4>
+  </a>
+  <button class="video-knop" type="button" aria-label="Pauzeer video">❚❚</button>
+</article>
+      </aside>
+    </section>
+
+    <!-- agenda-link -->
+    <a class="big-link" href="#">
+      <span class="display-title">agenda</span>
+      <svg class="big-link-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" y1="12" x2="20" y2="12"/><polyline points="13,5 20,12 13,19"/></svg>
+    </a>
+
+    <!-- young creatives -->
+    <section class="feature" aria-labelledby="yc-titel">
+      <img class="feature-img" src="images/gedeeld/young-creatives.jpg" alt="Rapper op het podium met blauwe spots en handen van publiek in de lucht" width="599" height="470">
+      <h2 class="display-title" id="yc-titel">young creatives</h2>
+      <p>Melkweg Young Creatives is dé plek om je eerste stappen te zetten als maker. Via onze programma's en stages krijg je de kans om te experimenteren, praktijkervaring op te doen en je werk met publiek te delen. Of je nu muziek maakt, films presenteert, je fotografie verdiept of nieuwe programma's organiseert – bij de Melkweg ontdek je wat er gebeurt als ideeën werkelijkheid worden. In een huis waar muziek, film en expo samenkomen, slaan we bruggen tussen disciplines, generaties en dromen. Hier mag je groeien, experimenteren en jouw stempel drukken op de cultuur van morgen.</p>
+      <a class="arrow-link" href="#">Lees meer <span aria-hidden="true">→</span></a>
     </section>
 
   </main>
 
-  <footer>
-    <span>Nabouw voor school van melkweg.nl</span>
-    <a href="randb.html">R&amp;B</a>
-    <a href="#">Instagram</a>
-    <a href="#">TikTok</a>
-    <a href="#">Facebook</a>
+  <!-- footer -->
+  <footer class="site-footer">
+    <p class="logo">melkweg</p>
+    <address>
+      Lijnbaansgracht 234a<br>
+      1017 PH Amsterdam
+    </address>
+    <ul class="footer-links">
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Toegankelijkheid</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
   </footer>
 
-  <!-- Lottie: speelt de animatie van het logo af -->
-  <script src="lottie.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

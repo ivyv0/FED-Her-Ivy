@@ -1,0 +1,110 @@
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-s);
+  min-height: var(--header-hoogte);
+  padding-inline: var(--zijkant);
+  background-color: var(--wit);
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: var(--fs-l);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.main-nav {
+  display: none;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: var(--ruimte-m);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  text-decoration: underline;
+}
+
+
+/* menu */
+.menu {
+  margin: 0 0 0 auto;
+  width: min(100%, 28rem);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background-color: var(--donker);
+  color: var(--op-donker);
+}
+
+.menu::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.menu[open] {
+  animation: inschuiven 0.3s ease-out;
+}
+
+@keyframes inschuiven {
+  from {
+    translate: 100% 0;
+  }
+}
+
+.menu nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-l);
+  min-height: 100%;
+  padding: var(--ruimte-l);
+}
+
+.menu-close {
+  align-self: flex-end;
+}
+
+.menu-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-xs);
+  font-size: var(--fs-xl);
+}
+
+.menu-sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-xs);
+}
+
+.menu-socials,
+.menu-lang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruimte-s);
+  font-size: var(--fs-s);
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+
+/* desktop */
+@media (min-width: 64em) {
+  .main-nav {
+    display: block;
+  }
+}

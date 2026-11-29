@@ -1,0 +1,5 @@
+# Melkweg-fonts: alleen lokaal gebruiken (licentie), niet op GitHub zetten
+fonts/*.woff2
+
+# macOS
+.DS_Store

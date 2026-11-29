@@ -1,0 +1,8 @@
+Zet hier de drie fontbestanden van melkweg.nl neer, met precies deze namen:
+
+  melkweg-regular.woff2
+  calibre-regular.woff2
+  calibre-medium.woff2
+
+Ze staan in .gitignore en komen dus niet op GitHub (licentie: alleen lokaal gebruiken).
+Online gebruikt de site automatisch de reserve-fonts (Major Mono Display en Inter).

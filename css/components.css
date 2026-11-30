@@ -96,3 +96,7 @@ time {
 .card a:focus-visible .card-title {
   text-decoration: underline;
 }
+
+.card img:hover {
+
+}

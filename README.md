@@ -39,12 +39,12 @@ Nb. Door *open* toe te voegen aan een *details* element kun je deze standaard op
   Melkweg Amsterdam namaken: [melkweg.nl](https://www.melkweg.nl/nl/) (pagina 1, home) en [melkweg.nl/nl/hiphop](https://www.melkweg.nl/nl/hiphop/) (pagina 2)
 
   #### Screenshot(s) van de eerste pagina (small screen): 
-  hier de naam van de pagina  
-  <img src="readme-images/dummy-plaatje.jpg" width="375px" alt="omschrijving van de pagina">
+  home pagina  
+  <img src="readme-images/home_pagina.jpg" width="375px" alt="omschrijving van de pagina">
 
   #### Screenshot(s) van de tweede pagina (small screen):
   hier de naam van de pagina  
-  <img src="readme-images/dummy-plaatje.jpg" width="375px" alt="omschrijving van de pagina">
+  <img src="readme-images/hiphop_pagina" width="375px" alt="omschrijving van de pagina">
  
 </details>
 

@@ -6,7 +6,7 @@
 
 // menu
 const menu = document.querySelector('dialog');
-const openKnop = document.querySelector('button[aria-haspopup="dialog"]');
+const openKnop = document.querySelector('body > header button:last-of-type');
 const sluitKnop = document.querySelector('dialog button');
 
 openKnop.addEventListener('click', function () {
@@ -36,12 +36,12 @@ function springNaar(linkSelector, doelSelector) {
   });
 }
 
-springNaar('a[href="#inhoud"]', 'main');
-springNaar('a[href="#programma"]', 'section[aria-label="Programma"]');
+springNaar('body > a:first-child', 'main');
+springNaar('main > section:first-child > a', 'main > section:nth-of-type(2)');
 
 // tabs (just announced / next up)
-const tabs = document.querySelectorAll('[role="tab"]');
-const panels = document.querySelectorAll('[role="tabpanel"]');
+const tabs = document.querySelectorAll('main > section:nth-of-type(2) > p > button');
+const panels = document.querySelectorAll('main > section:nth-of-type(2) > section');
 
 function selectTab(newTab) {
   tabs.forEach(function (tab, index) {

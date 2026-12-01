@@ -4,7 +4,8 @@ time {
 }
 
 /* knoppen met alleen een icoon */
-button:has(> svg) {
+body > header button,
+dialog button {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -43,25 +44,31 @@ li > article time {
   font-size: var(--fs-klein);
 }
 
-li > article :is(h2, h3) {
+li > article h2,
+li > article h3 {
   font-size: var(--fs-m);
   font-weight: 400;
   text-transform: uppercase;
 }
 
-/* genrekaart = kaart zonder datum */
-li > article:not(:has(time)) img {
+/* genrekaart (zonder datum): figure is het 2e kind van achteren */
+li > article figure:nth-last-child(2) img {
   aspect-ratio: 1 / 1;
 }
 
-li > article:not(:has(time)) h2 {
+/* genrekaart: h2 direct na de figure */
+li > article figure + h2 {
   margin-top: var(--ruimte-xs);
   font-family: var(--font-display);
   text-transform: lowercase;
 }
 
-li > article a:hover :is(time, h2, h3),
-li > article a:focus-visible :is(time, h2, h3) {
+li > article a:hover time,
+li > article a:hover h2,
+li > article a:hover h3,
+li > article a:focus-visible time,
+li > article a:focus-visible h2,
+li > article a:focus-visible h3 {
   text-decoration: underline;
 }
 

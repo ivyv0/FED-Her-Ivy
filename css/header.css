@@ -55,7 +55,8 @@ dialog::backdrop {
   background-color: rgb(0 0 0 / 0.6);
 }
 
-dialog[open] {
+/* schuift elke keer in als het menu opengaat */
+dialog {
   animation: inschuiven 0.3s ease-out;
 }
 
@@ -127,13 +128,17 @@ dialog ul:nth-of-type(4) a {
   color: var(--tekst-zacht);
 }
 
-dialog ul:nth-of-type(4) [aria-current] {
+/* NL is de eerste taal en staat aan */
+dialog ul:nth-of-type(4) li:first-child a {
   color: var(--op-donker);
 }
 
-dialog ul:nth-of-type(-n + 2) a:hover,
-dialog ul:nth-of-type(-n + 2) a:focus-visible,
-dialog [aria-current] {
+dialog ul:nth-of-type(1) a:hover,
+dialog ul:nth-of-type(1) a:focus-visible,
+dialog ul:nth-of-type(1) a[aria-current],
+dialog ul:nth-of-type(2) a:hover,
+dialog ul:nth-of-type(2) a:focus-visible,
+dialog ul:nth-of-type(4) li:first-child a {
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;

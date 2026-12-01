@@ -57,21 +57,6 @@ button {
   outline-offset: 0.1875rem;
 }
 
-/* skiplink: de eerste link in de body */
-body > a:first-child {
-  position: absolute;
-  top: -10rem;
-  left: var(--ruimte-s);
-  z-index: 100;
-  padding: var(--ruimte-xs) var(--ruimte-s);
-  background-color: var(--donker);
-  color: var(--op-donker);
-}
-
-body > a:first-child:focus {
-  top: var(--ruimte-s);
-}
-
 
 /* desktop: header staat weer bovenaan */
 @media (min-width: 64em) {
@@ -97,10 +82,4 @@ body > a:first-child:focus {
     transition: none !important;
     animation: none !important;
   }
-}
-
-/* main en programma krijgen focus via de springlinks, zonder rand */
-main:focus,
-main > section:focus {
-  outline: none;
 }

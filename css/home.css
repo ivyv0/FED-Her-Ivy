@@ -27,8 +27,8 @@ main > section:first-child > ul > li:nth-child(even) {
   margin-top: var(--ruimte-xl);
 }
 
-/* knop "just announced & next up" */
-main > section:first-child > a {
+/* knop naar het programma */
+main > section:first-child > button {
   position: sticky;
   bottom: calc(var(--header-hoogte) + var(--ruimte-s));
   display: flex;
@@ -74,7 +74,7 @@ main > section:nth-of-type(2) > h2 {
   margin-bottom: var(--ruimte-l);
 }
 
-main > section:nth-of-type(2) > section {
+main > section:nth-of-type(2) > ul {
   grid-area: lijst;
 }
 
@@ -101,13 +101,13 @@ main > section:nth-of-type(2) > p > button {
 }
 
 main > section:nth-of-type(2) > p > button:hover,
-main > section:nth-of-type(2) > p > button[aria-selected="true"] {
+main > section:nth-of-type(2) > p > button[aria-pressed="true"] {
   color: var(--tekst);
 }
 
 
 /* rij in de lijst */
-main > section:nth-of-type(2) > section a {
+main > section:nth-of-type(2) > ul a {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -118,14 +118,14 @@ main > section:nth-of-type(2) > section a {
   border-bottom: var(--lijn-dun);
 }
 
-main > section:nth-of-type(2) > section h3 {
+main > section:nth-of-type(2) > ul h3 {
   grid-area: naam;
   font-size: var(--fs-m);
   font-weight: 400;
   text-transform: uppercase;
 }
 
-main > section:nth-of-type(2) > section p {
+main > section:nth-of-type(2) > ul p {
   grid-area: type;
   margin-top: var(--ruimte-xs);
   font-size: var(--fs-s);
@@ -133,14 +133,14 @@ main > section:nth-of-type(2) > section p {
   text-transform: uppercase;
 }
 
-main > section:nth-of-type(2) > section time {
+main > section:nth-of-type(2) > ul time {
   grid-area: datum;
   text-align: right;
   font-size: var(--fs-s);
 }
 
-main > section:nth-of-type(2) > section a:hover > *,
-main > section:nth-of-type(2) > section a:focus-visible > * {
+main > section:nth-of-type(2) > ul a:hover > *,
+main > section:nth-of-type(2) > ul a:focus-visible > * {
   text-decoration: underline;
 }
 
@@ -295,11 +295,11 @@ main > section:last-of-type > a:focus-visible {
     margin-top: calc(var(--ruimte-xl) * 0.5);
   }
 
-  main > section:first-child > a {
+  main > section:first-child > button {
     bottom: var(--ruimte-s);
   }
 
-  main > section:nth-of-type(2) > section h3 {
+  main > section:nth-of-type(2) > ul h3 {
     font-size: var(--fs-l);
   }
 

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/general.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/hiphop.css">
@@ -21,13 +21,13 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+  <a href="#inhoud">Ga naar de inhoud</a>
 
   <!-- header -->
-  <header class="site-header">
-    <a class="logo" href="index.html" aria-label="Melkweg, naar de homepagina">melkweg</a>
+  <header>
+    <a href="index.html" aria-label="Melkweg, naar de homepagina">melkweg</a>
 
-    <nav class="main-nav" aria-label="Hoofdmenu">
+    <nav aria-label="Hoofdmenu">
       <ul>
         <li><a href="#">Agenda</a></li>
         <li><a href="#">Bezoekersinfo</a></li>
@@ -35,90 +35,90 @@
       </ul>
     </nav>
 
-    <button class="icon-button" type="button" aria-label="Zoeken">
+    <button type="button" aria-label="Zoeken">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><line x1="14.5" y1="14.5" x2="20" y2="20"/></svg>
     </button>
 
-    <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <button type="button" aria-haspopup="dialog" aria-label="Open menu">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
     </button>
   </header>
 
   <!-- menu -->
-  <dialog class="menu" id="menu" aria-label="Menu">
+  <dialog aria-label="Menu">
     <nav aria-label="Uitgebreid menu">
-      <button class="icon-button menu-close" type="button" aria-label="Sluit menu">
+      <button type="button" aria-label="Sluit menu">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
       </button>
 
-      <ul class="menu-main">
+      <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="#">Agenda</a></li>
         <li><a href="#">Bezoekersinfo</a></li>
         <li><a href="#">Steun ons</a></li>
       </ul>
 
-      <ul class="menu-sub">
+      <ul>
         <li><a href="#">Nieuws</a></li>
         <li><a href="#">Vacatures</a></li>
         <li><a href="#">Over ons</a></li>
       </ul>
 
-      <ul class="menu-socials">
-        <li><a href="https://www.instagram.com/melkwegamsterdam/">Instagram</a></li>
-        <li><a href="https://www.tiktok.com/@melkwegamsterdam">TikTok</a></li>
-        <li><a href="https://www.facebook.com/melkweg">Facebook</a></li>
-        <li><a href="https://www.youtube.com/@melkwegamsterdam">YouTube</a></li>
+      <ul>
+        <li><a href="https://www.instagram.com/melkwegamsterdam/"><img src="images/icons/instagram.svg" alt="Instagram" width="24" height="24"></a></li>
+        <li><a href="https://www.tiktok.com/@melkwegamsterdam"><img src="images/icons/tiktok.svg" alt="TikTok" width="24" height="24"></a></li>
+        <li><a href="https://www.facebook.com/melkweg"><img src="images/icons/facebook.svg" alt="Facebook" width="24" height="24"></a></li>
+        <li><a href="#"><img src="images/icons/spotify.svg" alt="Spotify" width="24" height="24"></a></li>
+        <li><a href="https://www.youtube.com/@melkwegamsterdam"><img src="images/icons/youtube.svg" alt="YouTube" width="24" height="24"></a></li>
+        <li><a href="#"><img src="images/icons/soundcloud.svg" alt="SoundCloud" width="24" height="24"></a></li>
       </ul>
 
-      <ul class="menu-lang">
+      <ul>
         <li><a href="#" lang="nl" aria-current="true">NL</a></li>
         <li><a href="#" lang="en">EN</a></li>
       </ul>
     </nav>
   </dialog>
 
-  <main id="inhoud">
+  <main tabindex="-1">
 
     <!-- intro -->
-    <header class="intro">
-      <figure class="intro-figure">
+    <header>
+      <figure>
         <img src="images/gedeeld/hiphop-intro.png" alt="Rapper met rode muts en zonnebril zingt in een microfoon, rood licht" width="610" height="610">
       </figure>
-      <div class="intro-text">
-        <h1 class="display-title display-title--xl">hiphop</h1>
-        <p>Melkweg is hét podium voor hiphop, afrobeats, dancehall en r&amp;b liefhebbers. De afgelopen jaren hebben wij o.a. Freddie Gibbs, 6LACK, Snoh Aalegra, Juice WRLD, Skepta, Little Simz en The Game mogen verwelkomen op stage. Ook kun je elke zaterdag losgaan tijdens dé hiphop- en r&amp;b-clubavond van Nederland: ENCORE.</p>
-      </div>
+      <h1>hiphop</h1>
+      <p>Melkweg is hét podium voor hiphop, afrobeats, dancehall en r&amp;b liefhebbers. De afgelopen jaren hebben wij o.a. Freddie Gibbs, 6LACK, Snoh Aalegra, Juice WRLD, Skepta, Little Simz en The Game mogen verwelkomen op stage. Ook kun je elke zaterdag losgaan tijdens dé hiphop- en r&amp;b-clubavond van Nederland: ENCORE.</p>
     </header>
 
     <!-- uitgelicht -->
-    <section class="uitgelicht" aria-labelledby="uitgelicht-titel">
-      <h2 class="section-title" id="uitgelicht-titel">Uitgelicht</h2>
-      <ol class="card-grid">
+    <section aria-label="Uitgelicht">
+      <h2>Uitgelicht</h2>
+      <ol>
         <li>
-          <article class="card card--light">
+          <article>
             <a href="#">
               <img src="images/hiphop/uitgelicht-isaiah-rashad.jpg" alt="Isaiah Rashad zit in een donkere kamer met een lamp" width="392" height="221">
               <time datetime="2027-01-18">ma 18 jan</time>
-              <h3 class="card-title">Isaiah Rashad</h3>
+              <h3>Isaiah Rashad</h3>
             </a>
           </article>
         </li>
         <li>
-          <article class="card card--light">
+          <article>
             <a href="#">
               <img src="images/hiphop/uitgelicht-dikke.jpg" alt="Dikke loopt over een basketbalveld met graffiti op de achtergrond" width="392" height="221">
               <time datetime="2027-02-04">do 04 feb</time>
-              <h3 class="card-title">Dikke</h3>
+              <h3>Dikke</h3>
             </a>
           </article>
         </li>
         <li>
-          <article class="card card--light">
+          <article>
             <a href="#">
               <img src="images/hiphop/uitgelicht-eve.jpg" alt="Eve met rood haar zit op een witte stoel" width="392" height="221">
               <time datetime="2027-03-17">wo 17 mrt</time>
-              <h3 class="card-title">Eve</h3>
+              <h3>Eve</h3>
             </a>
           </article>
         </li>
@@ -126,206 +126,24 @@
     </section>
 
     <!-- tekst + video -->
-    <section class="text-media" aria-label="Over hiphop in de Melkweg">
-      <figure class="text-media-figure">
+    <section aria-label="Over hiphop in de Melkweg">
+      <figure>
         <img src="images/hiphop/encore.jpg" alt="Illustratie van de ENCORE-clubavond: figuur met pet tussen vlammen" width="289" height="161">
         <figcaption>ENCORE – elke zaterdag</figcaption>
       </figure>
       <p>Volg onze social media kanalen en blijf op de hoogte van aankondigingen, nieuwe releases en ander hiphop nieuws! Elke zaterdag is er ENCORE: de beste hiphop, r&amp;b, afro en dancehall.</p>
     </section>
 
-    <!-- coming up -->
-    <section class="coming-up" aria-labelledby="coming-up-titel">
-      <h2 class="section-title" id="coming-up-titel">Coming up</h2>
-
-      <ol class="event-days">
-        <li class="event-day">
-          <time class="event-day-date" datetime="2026-11-28">za 28 nov</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Encore</h3>
-              <p class="event-sub">The best Hiphop, R&amp;B, Afro and Dancehall</p>
-              <p class="event-genres">Hiphop</p>
-            </div>
-            <img src="images/hiphop/encore.jpg" alt="" width="289" height="161">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2026-11-29">zo 29 nov</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>DEF &amp; Brittneysgat</h3>
-              <p class="event-sub">extra show</p>
-              <p class="event-genres">Hiphop · Rap</p>
-              <p class="event-label">Uitverkocht</p>
-            </div>
-            <img src="images/hiphop/def-brittneysgat.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2026-12-11">vr 11 dec</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Big Fun in the Big Town (1986)</h3>
-              <p class="event-sub">Introductie: Bram van Splunteren</p>
-              <p class="event-genres">Muziekdocumentaire · Hiphop</p>
-            </div>
-            <img src="images/hiphop/big-fun.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2026-12-12">za 12 dec</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Music Lab – Meervaart Studio x Melkweg</h3>
-              <p class="event-genres">Hiphop · R&amp;B</p>
-              <p class="event-label">Gratis voor jaarleden</p>
-            </div>
-            <img src="images/hiphop/music-lab.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2026-12-31">do 31 dec</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Encore New Years Eve 2026</h3>
-              <p class="event-sub">Line-up TBA</p>
-              <p class="event-genres">Hiphop</p>
-            </div>
-            <img src="images/hiphop/encore-nye.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-01-09">za 09 jan</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Homohop</h3>
-              <p class="event-genres">LGBTQIA+ · Hiphop · Clubnacht</p>
-            </div>
-            <img src="images/hiphop/homohop.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-01-17">zo 17 jan</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Isaiah Rashad</h3>
-              <p class="event-sub">extra show | Lil Sunny's Awful Road Trip</p>
-              <p class="event-genres">Hiphop · Jazzy</p>
-            </div>
-            <img src="images/hiphop/isaiah-rashad.jpg" alt="" width="289" height="163">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-01-23">za 23 jan</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Biga*Ranx</h3>
-              <p class="event-genres">Reggae · Electro · Dub · Frans</p>
-              <p class="event-label">Uitverkocht</p>
-            </div>
-            <img src="images/hiphop/biga-ranx.jpg" alt="" width="289" height="161">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-02-01">ma 01 feb</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Shing02</h3>
-              <p class="event-genres">Rap · Lo-Fi · 90's</p>
-            </div>
-            <img src="images/hiphop/shing02.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-02-02">di 02 feb</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Odetari</h3>
-              <p class="event-sub">PHAZON VARIA Tour</p>
-              <p class="event-genres">Electronic · Rap · Trap</p>
-            </div>
-            <img src="images/hiphop/odetari.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-02-04">do 04 feb</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Dikke</h3>
-              <p class="event-genres">Hiphop · Nederhop</p>
-            </div>
-            <img src="images/hiphop/dikke.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-02-07">zo 07 feb</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Lauren Sanderson</h3>
-              <p class="event-sub">COME SAY SUM TOUR EU/UK</p>
-              <p class="event-genres">Pop · Hiphop · Queer</p>
-            </div>
-            <img src="images/hiphop/lauren-sanderson.jpg" alt="" width="289" height="162">
-          </a>
-        </li>
-        <li class="event-day">
-          <time class="event-day-date" datetime="2027-02-13">za 13 feb</time>
-          <a class="event" href="#">
-            <div class="event-text">
-              <h3>Siggy &amp; D1NS</h3>
-              <p class="event-genres">Hiphop · Nederhop · Pop</p>
-            </div>
-            <img src="images/hiphop/siggy-d1ns.jpg" alt="" width="289" height="161">
-          </a>
-        </li>
-      </ol>
-
-    </section>
-
-    <!-- nieuws -->
-    <aside class="news" aria-labelledby="nieuws-titel">
-      <h2 class="visually-hidden" id="nieuws-titel">Nieuws</h2>
-      <a class="news-card" href="#">
-        <div class="news-text">
-          <p class="news-meta">Nieuws <time datetime="2023-08-09">wo 09 aug 2023</time></p>
-          <h3>50 jaar hiphop: een greep uit ons archief</h3>
-          <p>hiphop blaast 50 kaarsjes uit <span aria-hidden="true">→</span></p>
-        </div>
-        <img src="images/hiphop/nieuws-50-jaar-hiphop.jpg" alt="" width="237" height="153">
-      </a>
-    </aside>
-
-    <!-- nieuwsbrief -->
-    <section class="newsletter" aria-labelledby="nieuwsbrief-titel">
-      <img class="newsletter-bg" src="images/gedeeld/young-creatives.jpg" alt="" width="599" height="470">
-      <div class="newsletter-box">
-        <div class="newsletter-text">
-          <h2 id="nieuwsbrief-titel">Melkweg hiphop update</h2>
-          <p>De nieuwste shows, het laatste Melkwegnieuws en leuke acties in je mailbox? Schrijf je nu in!</p>
-        </div>
-        <form class="newsletter-form" action="#" method="post">
-          <label for="email">Jouw e-mailadres</label>
-          <div class="input-row">
-            <input type="email" id="email" name="email" placeholder="mail@example.com" autocomplete="email" required>
-            <button type="submit" aria-label="Aanmelden">
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <p class="small">Wij gaan zorgvuldig met je persoonsgegevens om. Lees ons <a href="#">Privacy Statement</a>.</p>
-        </form>
-      </div>
-    </section>
 
   </main>
 
-  <footer class="site-footer">
-    <p class="logo">melkweg</p>
+  <footer>
+    <p>melkweg</p>
     <address>
       Lijnbaansgracht 234a<br>
       1017 PH Amsterdam
     </address>
-    <ul class="footer-links">
+    <ul>
       <li><a href="#">Contact</a></li>
       <li><a href="#">Toegankelijkheid</a></li>
       <li><a href="#">Privacy</a></li>

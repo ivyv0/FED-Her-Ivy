@@ -1,11 +1,21 @@
 /* hero / collage */
-.hero {
+main > section[aria-label="Uitgelicht"] {
   padding: var(--ruimte-l) var(--zijkant) var(--ruimte-xl);
   background-color: var(--donker);
   color: var(--op-donker);
 }
 
-.hero-grid {
+/* h1 alleen voor schermlezers */
+main > section[aria-label="Uitgelicht"] > h1 {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+main > section[aria-label="Uitgelicht"] > ul {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--ruimte-l) var(--ruimte-m);
@@ -13,16 +23,41 @@
   margin-inline: auto;
 }
 
-.hero-jump {
+main > section[aria-label="Uitgelicht"] > ul > li:nth-child(even) {
+  margin-top: var(--ruimte-xl);
+}
+
+/* knop "just announced & next up" */
+main > section[aria-label="Uitgelicht"] > a {
   position: sticky;
-  bottom: var(--ruimte-s);
-  float: right;
+  bottom: calc(var(--header-hoogte) + var(--ruimte-s));
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-xs);
+  width: fit-content;
   margin-top: var(--ruimte-m);
+  margin-left: auto;
+  padding: 0.6em 1em;
+  font-size: var(--fs-s);
+  background-color: var(--wit);
+  color: var(--zwart);
+}
+
+
+/* grote titels in display-font */
+section[aria-label="Programma"] > h2,
+main > a > span,
+section[aria-label="Young creatives"] > h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: lowercase;
 }
 
 
 /* programma */
-.programma {
+section[aria-label="Programma"] {
   display: grid;
   grid-template-areas:
     "titel"
@@ -34,33 +69,30 @@
   padding: var(--ruimte-xl) var(--zijkant);
 }
 
-.programma h2 {
+section[aria-label="Programma"] > h2 {
   grid-area: titel;
   margin-bottom: var(--ruimte-l);
 }
 
-.tab-list {
-  grid-area: tabs;
-}
-
-.programma [role="tabpanel"] {
+[role="tabpanel"] {
   grid-area: lijst;
 }
 
-.highlights {
+aside {
   grid-area: highlights;
   margin-top: var(--ruimte-l);
 }
 
 
 /* tabs */
-.tab-list {
+[role="tablist"] {
+  grid-area: tabs;
   display: flex;
   gap: var(--ruimte-m);
   border-bottom: var(--lijn-dik);
 }
 
-.tab {
+[role="tab"] {
   padding-block: var(--ruimte-xs);
   font-size: var(--fs-s);
   font-weight: 500;
@@ -68,13 +100,14 @@
   color: var(--tekst-zacht);
 }
 
-.tab:hover,
-.tab[aria-selected="true"] {
+[role="tab"]:hover,
+[role="tab"][aria-selected="true"] {
   color: var(--tekst);
 }
 
 
-.event-row {
+/* rij in de lijst */
+[role="tabpanel"] a {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -85,57 +118,68 @@
   border-bottom: var(--lijn-dun);
 }
 
-.event-row h3 {
+[role="tabpanel"] h3 {
   grid-area: naam;
-  font-size: var(--fs-l);
+  font-size: var(--fs-m);
   font-weight: 400;
   text-transform: uppercase;
 }
 
-.event-row p {
+[role="tabpanel"] p {
   grid-area: type;
+  margin-top: var(--ruimte-xs);
   font-size: var(--fs-s);
   color: var(--tekst-zacht);
   text-transform: uppercase;
 }
 
-.event-row time {
+[role="tabpanel"] time {
   grid-area: datum;
   text-align: right;
   font-size: var(--fs-s);
 }
 
-.event-row:hover > *,
-.event-row:focus-visible > * {
+[role="tabpanel"] a:hover > *,
+[role="tabpanel"] a:focus-visible > * {
   text-decoration: underline;
 }
 
 
 /* highlights */
-.highlights {
+aside {
   display: flex;
   flex-direction: column;
   gap: var(--ruimte-m);
 }
 
-.highlight a {
+aside > h3 {
+  font-size: var(--fs-m);
+  font-weight: 500;
+  text-transform: uppercase;
+  padding-bottom: var(--ruimte-xs);
+  border-bottom: var(--lijn-dik);
+}
+
+aside article {
+  position: relative;
+}
+
+aside article a {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.highlight img, .highlight video {
+aside img,
+aside video {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-.highlight {
-  position: relative;
-}
-
-.video-knop {
+/* pauzeknop van de video */
+aside button {
   position: absolute;
   top: var(--ruimte-xs);
   left: var(--ruimte-xs);
@@ -148,18 +192,18 @@
 }
 /* bron video stand atlantic: https://download-video-ak.vimeocdn.com/v3-1/playback/d5848ca7-5bc7-4fbd-863a-faaff6893665/e64a3aa0-e7282a11?__token__=st=1795978243~exp=1795981843~acl=%2Fv3-1%2Fplayback%2Fd5848ca7-5bc7-4fbd-863a-faaff6893665%2Fe64a3aa0-e7282a11%2A~hmac=b79a0554f5492bc75cb3767f9a720883e7eb6e6b0df9214a59fe5dc64718a772&r=dXMtd2VzdDE%3D */
 
-.highlight time {
+aside time {
   margin-top: var(--ruimte-xs);
 }
 
-.highlight h4 {
+aside h4 {
   font-size: var(--fs-xl);
   font-weight: 400;
   line-height: 1.15;
   text-transform: uppercase;
 }
 
-.highlight a::after {
+aside a::after {
   content: "↗";
   position: absolute;
   top: var(--ruimte-xs);
@@ -172,19 +216,19 @@
   transition: opacity 0.2s ease;
 }
 
-.highlight a:hover::after,
-.highlight a:focus-visible::after {
+aside a:hover::after,
+aside a:focus-visible::after {
   opacity: 1;
 }
 
-.highlight a:hover h4,
-.highlight a:focus-visible h4 {
+aside a:hover h4,
+aside a:focus-visible h4 {
   text-decoration: underline;
 }
 
 
 /* link naar agenda */
-.big-link {
+main > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -193,13 +237,13 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.big-link:hover,
-.big-link:focus-visible {
+main > a:hover,
+main > a:focus-visible {
   background-color: var(--donker);
   color: var(--op-donker);
 }
 
-.big-link-arrow {
+main > a > svg {
   width: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   fill: none;
   stroke: currentColor;
@@ -208,7 +252,7 @@
 
 
 /* young creatives */
-.feature {
+section[aria-label="Young creatives"] {
   display: grid;
   gap: var(--ruimte-m);
   max-width: var(--max-breedte);
@@ -216,33 +260,50 @@
   padding: var(--ruimte-xl) var(--zijkant);
 }
 
-.feature-img {
+section[aria-label="Young creatives"] > img {
   width: 100%;
   aspect-ratio: 5 / 4;
   object-fit: cover;
 }
 
-.feature p {
+section[aria-label="Young creatives"] > p {
   max-width: 34rem;
+}
+
+section[aria-label="Young creatives"] > a:hover,
+section[aria-label="Young creatives"] > a:focus-visible {
+  text-decoration: underline;
 }
 
 
 /* responsive – desktop */
 @media (min-width: 64em) {
-  .hero-grid {
+  main > section[aria-label="Uitgelicht"] > ul {
     grid-template-columns: repeat(3, 1fr);
     column-gap: var(--ruimte-xl);
   }
 
-  .hero-grid > li:nth-child(3n + 2) {
+  main > section[aria-label="Uitgelicht"] > ul > li:nth-child(even) {
+    margin-top: 0;
+  }
+
+  main > section[aria-label="Uitgelicht"] > ul > li:nth-child(3n + 2) {
     margin-top: var(--ruimte-xl);
   }
 
-  .hero-grid > li:nth-child(3n + 3) {
+  main > section[aria-label="Uitgelicht"] > ul > li:nth-child(3n + 3) {
     margin-top: calc(var(--ruimte-xl) * 0.5);
   }
 
-  .programma {
+  main > section[aria-label="Uitgelicht"] > a {
+    bottom: var(--ruimte-s);
+  }
+
+  [role="tabpanel"] h3 {
+    font-size: var(--fs-l);
+  }
+
+  section[aria-label="Programma"] {
     grid-template-columns: 2fr 1fr;
     grid-template-areas:
       "titel titel"
@@ -253,22 +314,22 @@
     column-gap: var(--ruimte-m);
   }
 
-  .highlights {
+  aside {
     margin-top: 0;
   }
 
-  .feature {
+  section[aria-label="Young creatives"] {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto 1fr;
     column-gap: var(--ruimte-xl);
   }
 
-  .feature-img {
+  section[aria-label="Young creatives"] > img {
     grid-column: 1;
     grid-row: 1 / 4;
   }
 
-  .feature .arrow-link {
+  section[aria-label="Young creatives"] > a {
     align-self: start;
   }
 }

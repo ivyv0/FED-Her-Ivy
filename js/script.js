@@ -2,18 +2,18 @@
 // dialog: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 // tabs: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 // keydown: https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event
+// scrollIntoView: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
 
 // menu
-const menuButton = document.querySelector('.menu-button');
-const menu = document.querySelector('#menu');
-const menuClose = document.querySelector('.menu-close');
+const menu = document.querySelector('dialog');
+const openKnop = document.querySelector('button[aria-haspopup="dialog"]');
+const sluitKnop = document.querySelector('dialog button');
 
-menuButton.addEventListener('click', function () {
+openKnop.addEventListener('click', function () {
   menu.showModal();
-  menuButton.setAttribute('aria-expanded', 'true');
 });
 
-menuClose.addEventListener('click', function () {
+sluitKnop.addEventListener('click', function () {
   menu.close();
 });
 
@@ -23,7 +23,71 @@ menu.addEventListener('click', function (event) {
   }
 });
 
-menu.addEventListener('close', function () {
-  menuButton.setAttribute('aria-expanded', 'false');
+// links naar een plek op de pagina (er zijn geen id's)
+function springNaar(linkSelector, doelSelector) {
+  const link = document.querySelector(linkSelector);
+  const doel = document.querySelector(doelSelector);
+  if (!link || !doel) return;
+
+  link.addEventListener('click', function (event) {
+    event.preventDefault();
+    doel.scrollIntoView();
+    doel.focus({ preventScroll: true });
+  });
+}
+
+springNaar('a[href="#inhoud"]', 'main');
+springNaar('a[href="#programma"]', 'section[aria-label="Programma"]');
+
+// tabs (just announced / next up)
+const tabs = document.querySelectorAll('[role="tab"]');
+const panels = document.querySelectorAll('[role="tabpanel"]');
+
+function selectTab(newTab) {
+  tabs.forEach(function (tab, index) {
+    const isSelected = tab === newTab;
+
+    tab.setAttribute('aria-selected', isSelected);
+    tab.tabIndex = isSelected ? 0 : -1;
+    panels[index].hidden = !isSelected;
+  });
+  newTab.focus();
+}
+
+tabs.forEach(function (tab, index) {
+  tab.addEventListener('click', function () {
+    selectTab(tab);
+  });
+
+  tab.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowRight') {
+      selectTab(tabs[(index + 1) % tabs.length]);
+    } else if (event.key === 'ArrowLeft') {
+      selectTab(tabs[(index - 1 + tabs.length) % tabs.length]);
+    }
+  });
 });
 
+// video bij stand atlantic
+const video = document.querySelector('aside video');
+const videoKnop = document.querySelector('aside button');
+
+if (video) {
+  videoKnop.addEventListener('click', function () {
+    if (video.paused) {
+      video.play();
+      videoKnop.textContent = '❚❚';
+      videoKnop.setAttribute('aria-label', 'Pauzeer video');
+    } else {
+      video.pause();
+      videoKnop.textContent = '▶';
+      videoKnop.setAttribute('aria-label', 'Speel video af');
+    }
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+    videoKnop.textContent = '▶';
+    videoKnop.setAttribute('aria-label', 'Speel video af');
+  }
+}

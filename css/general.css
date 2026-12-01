@@ -1,0 +1,71 @@
+/* herbruikbare onderdelen */
+time {
+  font-family: var(--font-display);
+}
+
+/* knoppen met alleen een icoon */
+button:has(> svg) {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+button > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+
+/* kaart: een article in een lijst (homepage + hiphop) */
+li > article > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+li > article img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: scale 0.4s ease;
+}
+
+li > article figure {
+  overflow: hidden;
+}
+
+li > article time {
+  margin-top: var(--ruimte-xs);
+  font-size: var(--fs-klein);
+}
+
+li > article :is(h2, h3) {
+  font-size: var(--fs-m);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* genrekaart = kaart zonder datum */
+li > article:not(:has(time)) img {
+  aspect-ratio: 1 / 1;
+}
+
+li > article:not(:has(time)) h2 {
+  margin-top: var(--ruimte-xs);
+  font-family: var(--font-display);
+  text-transform: lowercase;
+}
+
+li > article a:hover :is(time, h2, h3),
+li > article a:focus-visible :is(time, h2, h3) {
+  text-decoration: underline;
+}
+
+li > article a:hover img,
+li > article a:focus-visible img {
+  scale: 1.05;
+}

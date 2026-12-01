@@ -2,48 +2,31 @@
 // dialog: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 // scrollIntoView: https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
 
-// menu
-const menu = document.querySelector('dialog');
-const openKnop = document.querySelector('body > header button:last-of-type');
-const sluitKnop = document.querySelector('dialog button');
+// Menu
+const menu = document.querySelector("dialog");
+const openKnop = document.querySelector("body > header button:last-of-type");
+const sluitKnop = document.querySelector("dialog button");
 
-openKnop.addEventListener('click', function () {
+// Luisteren naar kliks
+openKnop.onclick = openMenu;
+sluitKnop.onclick = sluitMenu;
+
+// Menu openen
+function openMenu() {
   menu.showModal();
-});
+}
 
-sluitKnop.addEventListener('click', function () {
+// Menu sluiten
+function sluitMenu() {
   menu.close();
-});
+}
 
-// klik naast het menu = dicht
-menu.addEventListener('click', function (event) {
+// Buiten het menu klikken
+menu.onclick = function(event) {
   if (event.target === menu) {
     menu.close();
   }
-});
-
-// knop in de hero scrolt naar het programma
-const programmaKnop = document.querySelector('main > section:first-child > button');
-const programma = document.querySelector('main > section:nth-of-type(2)');
-
-if (programmaKnop) {
-  programmaKnop.addEventListener('click', function () {
-    programma.scrollIntoView();
-  });
-}
-
-// just announced / next up
-const tabKnoppen = document.querySelectorAll('main > section:nth-of-type(2) > p > button');
-const lijsten = document.querySelectorAll('main > section:nth-of-type(2) > ul');
-
-tabKnoppen.forEach(function (knop, nummer) {
-  knop.addEventListener('click', function () {
-    tabKnoppen.forEach(function (andereKnop, i) {
-      andereKnop.setAttribute('aria-pressed', i === nummer);
-      lijsten[i].hidden = i !== nummer;
-    });
-  });
-});
+};
 
 // video stand atlantic pauzeren
 const video = document.querySelector('aside video');

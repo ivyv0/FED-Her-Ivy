@@ -12,12 +12,10 @@ dialog button {
   height: 2.75rem;
 }
 
-button > svg {
+body > header button img,
+dialog button img {
   width: 1.5rem;
   height: 1.5rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
 }
 
 

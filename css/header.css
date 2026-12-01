@@ -159,6 +159,11 @@ dialog ul:nth-of-type(4) li:first-child a {
     display: block;
   }
 
+  /* iconen zijn wit, op de witte header worden ze zwart */
+  body > header img {
+    filter: invert(1);
+  }
+
   dialog {
     width: min(100%, 32rem);
   }
